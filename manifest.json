@@ -1,0 +1,16 @@
+{
+  "name": "BookEvent",
+  "short_name": "BookEvent",
+  "description": "Book shows, cultural events, and conferences easily",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#4ECDC4",
+  "icons": [
+    {
+      "src": "Logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

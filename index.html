@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookEvent</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4ECDC4">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <footer class="footer">
+            <p>&copy; 2024 BookEvent. Book your events easily!</p>
+        </footer>
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+<header>
+                <img src="Logo.png" alt="BookEvent Logo" class="logo">
+                <button id="welcome-btn" class="welcome-btn">Welcome to BookEvent</button>
+            </header>
+<main>
+                <p class="category-prompt">Votre place vous attend. Que réservons-nous aujourd'hui</p>
+            
+                <div class="service-sections">
+                    <div class="section" data-category="shows">
+                        <img src="CT1.png" alt="Shows">
+                        <h2>Shows</h2>
+                    </div>
+                    <div class="section" data-category="cultural">
+                        <img src="CT2.png" alt="Cultural Events">
+                        <h2>Cultural Events</h2>
+                    </div>
+                    <div class="section" data-category="conferences">
+                        <img src="CT3.png" alt="Conferences">
+                        <h2>Conferences</h2>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Booking Screen -->
+        <div id="booking-screen" class="screen">
+            <header>
+                <button id="back-btn" class="back-btn">← Back</button>
+                <h1 id="booking-title"></h1>
+            </header>
+            <form id="booking-form">
+<label>Event:
+                    <select id="event-select" required onchange="updateEventDetails()">
+                        <option value="">Select an event...</option>
+                    </select>
+                </label>
+                <label>Event Name (Reference):
+                    <input type="text" id="event-name" readonly>
+                </label>
+                <label>First Name:
+                    <input type="text" id="first-name" required>
+                </label>
+                <label>Last Name:
+                    <input type="text" id="last-name" required>
+                </label>
+                <label>Phone Number:
+                    <input type="tel" id="phone" required>
+                </label>
+                <div id="payment-section">
+                    <label>Payment:</label>
+                    <div id="payment-options"></div>
+                </div>
+                <button type="submit" class="confirm-btn">Confirm Booking</button>
+                <button type="button" id="form-back-btn" class="back-btn" onclick="goHome()">← Back to Home</button>
+            </form>
+        </div>
+
+        <!-- Success/QR Screen -->
+        <div id="success-screen" class="screen">
+            <h1>✅ Réservation Confirmée !</h1>
+            <div class="thank-you">Merci pour votre visite chez BookEvent !</div>
+            <div class="recap-section">
+                <h2>Récapitulatif de votre réservation :</h2>
+                <div id="recap-details"></div>
+            </div>
+            <div id="qr-code"></div>
+            <button onclick="goToDashboard()">Voir Mes Réservations</button>
+        </div>
+
+        <!-- Edit Screen -->
+        <div id="edit-screen" class="screen">
+            <header>
+                <button id="edit-back-btn" class="back-btn">← Back</button>
+                <h1>Modifier Réservation</h1>
+            </header>
+            <form id="edit-form">
+                <label>Event:
+                    <input type="text" id="edit-event-name" readonly>
+                </label>
+                <label>First Name:
+                    <input type="text" id="edit-first-name" required>
+                </label>
+                <label>Last Name:
+                    <input type="text" id="edit-last-name" required>
+                </label>
+                <label>Phone Number:
+                    <input type="tel" id="edit-phone" required>
+                </label>
+                <button type="submit" class="confirm-btn">Enregistrer Modifications</button>
+                <button type="button" id="cancel-edit-btn" class="btn-cancel">Annuler</button>
+            </form>
+        </div>
+        <!-- Dashboard -->
+        <div id="dashboard-screen" class="screen">
+            <header>
+                <h1>Your Bookings</h1>
+            </header>
+            <div id="bookings-list"></div>
+            <button onclick="goHome()">New Booking</button>
+        </div>
+
+        <!-- Rating Modal -->
+        <div id="rating-modal" class="modal">
+            <div class="modal-content">
+                <h2>Rate the Event</h2>
+                <div class="stars">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+                <button id="submit-rating">Submit</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
